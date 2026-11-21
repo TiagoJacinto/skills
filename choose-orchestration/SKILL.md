@@ -25,6 +25,22 @@ For design, assign the actual design work to the model whose taste the user want
 
 Give a short recommendation naming who plans, coordinates, implements, and evaluates, with the reason for the split. One model may fill several roles. Separate the model choice from effort. Deep work (research, investigation, demanding planning or verification) gets high effort, up to xhigh. Shallow work that exercises taste, such as a rough creative take, goes to the biggest model at low effort: bigger models have better taste, and low effort keeps the cost down.
 
+### Rate each task
+
+When the work splits into several tasks or tickets, rate each one low, medium or high on three dimensions, and show the ratings as a table with the model and effort per task:
+
+- **Vagueness**: how much of what to build is still undecided (open scope, unknown formats, design taste).
+- **Danger**: what a subtle mistake costs (auth, secrets, data loss, public exposure, the build or deploy, changes across the whole codebase).
+- **Complexity**: how hard the work is once the scope is clear.
+
+Then apply **worst dimension decides**:
+
+1. Any dimension **high**: a strong model. High complexity gets high or xhigh effort; otherwise medium.
+2. All dimensions low or medium: a mid-tier model at medium effort. Mechanical work with checkable output (config, docs, renames) can go to the smallest model.
+3. Danger **medium or high**: a separate strong-model review of that specific risk before the PR, whoever wrote the code.
+
+Use the worst dimension, not a weighted score: averaging lets one serious risk get diluted. The first task of a kind, which sets the pattern, goes to a strong model; later tasks that copy the pattern can go to a smaller one.
+
 Settle what runs in parallel. A worker that writes while another session writes the same repo, or needs its own branch, gets its own worktree; other workers share the worktree of the session that started them, one writer at a time.
 
 When naming models for a run, discover the host's available models and supported effort settings. Use the user's preferences and task evidence to assign roles. Report an unavailable requested model rather than silently substituting another. This skill chooses a configuration; the host's orchestration instructions own dispatch mechanics.
