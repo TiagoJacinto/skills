@@ -3,6 +3,9 @@
 !/.gitignore
 !/README.md
 !/LICENSE
+!/SECURITY.md
+!/.gitleaks.toml
+!/.github/
 !/bdd/
 !/atdd/
 !/hvtdd/
@@ -26,6 +29,9 @@
 !/writing-for-agents/
 !/compile-instruction/
 !/automated-checks/
+
+# Personal plan and price data for choose-orchestration.
+/choose-orchestration/data/subscriptions.json
 
 # Local artifacts are never part of a skill package.
 **/.DS_Store

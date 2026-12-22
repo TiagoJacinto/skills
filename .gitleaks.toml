@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "home-directory"
+description = "Paths must not name a person's home directory"
+regex = '''/(?:home|Users)/[a-z][a-z0-9_.-]*/'''

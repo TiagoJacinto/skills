@@ -1,6 +1,6 @@
 # Skills
 
-A personal collection of agent skills for behavior-driven development, test-driven development, testing, codebase design, and code review.
+A personal collection of agent skills for behavior-driven development, test-driven development, testing, codebase design, code review, long-running agent goals, and Ubuntu desktop automation.
 
 ## Install
 
@@ -40,6 +40,17 @@ Browse the collection on [skills.sh](https://skills.sh/tiagojacinto/skills).
 - [codebase-design](codebase-design/SKILL.md): deep modules, interfaces, and responsibility allocation.
 - [code-review](code-review/SKILL.md): separate standards and specification reviews.
 - [setup-engineering-skills](setup-engineering-skills/SKILL.md): configure a project's issue tracker, triage labels, and domain documentation.
+- [automated-checks](automated-checks/SKILL.md): turn a validation into an agent hook, Git hook, or CI gate.
+- [compile-instruction](compile-instruction/SKILL.md): turn one written instruction into a command, rule, or check.
+- [writing-for-agents](writing-for-agents/SKILL.md): write skills, `AGENTS.md`, and other documents for agents.
+- [retro](retro/SKILL.md): review a finished session for improvements.
+- [goal-loop](goal-loop/SKILL.md): agree on the contract for a long-running agent goal.
+- [goal-supervise](goal-supervise/SKILL.md): supervise a goal running in another session.
+- [choose-orchestration](choose-orchestration/SKILL.md): decide who coordinates, implements, and reviews.
+- [idiot-boss](idiot-boss/SKILL.md): let a cheaper coordinator run logistics while stronger models own the judgment.
+- [computer-use-wizard](computer-use-wizard/SKILL.md): walk through a setup in the conversation, operating apps and pausing for your input.
+- [ubuntu-desktop-computer-use](ubuntu-desktop-computer-use/SKILL.md): observe and control an Ubuntu desktop.
+- [ubuntu-machine-configuration](ubuntu-machine-configuration/SKILL.md): inspect automatic login and configure Wake-on-LAN.
 
 Supporting documents and agent metadata are included with each skill. The Playwright BDD and Vitest Cucumber references under `high-value-testing` are documents, not separate skills in this collection.
 
@@ -49,15 +60,21 @@ These are instructions for agents that support `SKILL.md`, not executable test r
 
 Use your project's test runner and dependencies. The collection does not install application testing frameworks. `code-review` expects issue-tracker configuration; if it is missing, run `/setup-engineering-skills` in the project being reviewed.
 
-The setup templates also mention optional engineering workflows outside this collection. Those references do not mean those skills are included here.
+Most skills run only when you invoke them by name. Some read others from `~/.agents/skills`, so a global install works best.
+
+`choose-orchestration` is tuned to one person's setup: it uses companion skills and a quota script that are not published here. The setup templates also mention optional engineering workflows outside this collection. Those references do not mean those skills are included here.
 
 ## Maintain this collection
 
 This repository is the source of truth. Its checkout is also the maintainer's local skills directory. `.gitignore` allowlists the published skills and repository files; other local skills remain in place and are not published.
 
-To add a skill to the public collection, explicitly add its directory to the allowlist before staging it. Review `git diff --cached` before committing. Do not use `git add --force` to bypass the allowlist.
+Edits to allowlisted skills are committed and pushed to `main` automatically after a secret scan. To publish another skill, add its directory to the allowlist. Do not use `git add --force` to bypass it.
 
 Issues and contributions are welcome. This is a personal collection with no promised support response time or release schedule.
+
+## Credits
+
+`code-review`, `codebase-design`, `retro`, `setup-engineering-skills`, `writing-for-agents`, and parts of `tdd` and `test-implementation` are adapted from [mattpocock/skills](https://github.com/mattpocock/skills), MIT licensed, © 2026 Matt Pocock.
 
 ## License
 
