@@ -6,9 +6,17 @@ which harness authors the goal. See the
 
 ## Start
 
-After the contract is finalized and saved, start the loop in a fresh Claude
-Code session with `/goal <final goal text>`. In a reused session, run
-`/compact` first.
+After the contract is finalized and saved, the loop starts with
+`/goal <final goal text>`.
+[`session-strategy.md`](session-strategy.md#starting-each-strategy) says in
+which session, whether `/compact` comes first, and who sends each command.
+
+## Update
+
+When inline fields (`Complete when`, `Never`, `Hard stop`, `Blocked exit`)
+change, replace the active goal with `/goal clear` followed by
+`/goal <new goal text>`. `/goal clear` removes only the goal; running delegates
+and scheduled wakeups stay active.
 
 ## Blocked exit
 

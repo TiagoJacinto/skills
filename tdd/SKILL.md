@@ -1,13 +1,16 @@
 ---
 name: tdd
 description: 'TDD: drive implementation through the red → green loop. Use when building features or fixing bugs test-first, or when another workflow supplies behavior to implement through failing tests.'
+activation: manual
+disable-model-invocation: true
+disable-router-invocation: true
 ---
 
 # Test-Driven Development
 
-Use an existing accurate behavior specification directly, including approved `.feature` scenarios. If the behavior still needs specification or revision: Call the Skill tool with "behavior-specification". An existing accurate specification needs neither re-authoring nor another invocation of that reference skill.
+Use an existing accurate behavior specification directly, including approved `.feature` scenarios. If the behavior still needs specification or revision: Read ~/.agents/skills/behavior-specification/SKILL.md. An existing accurate specification needs neither re-authoring nor another invocation of that reference skill.
 
-Call the Skill tool with "test-implementation" for executable setup, invocation, and assertions. Respect ADRs in the area you're touching.
+Read ~/.agents/skills/test-implementation/SKILL.md for executable setup, invocation, and assertions. Respect ADRs in the area you're touching.
 
 ## Rules of the loop
 

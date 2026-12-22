@@ -1,3 +1,5 @@
 interface:
   display_name: "Computer Use Wizard"
   short_description: "Run a guided setup inside the agent session"
+policy:
+  allow_implicit_invocation: false  # skill-linker: explicit invocation from SKILL.md

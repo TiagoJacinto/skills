@@ -1,6 +1,9 @@
 ---
 name: ubuntu-desktop-computer-use
 description: Set up, diagnose, and verify Pi Computer Use on Ubuntu GNOME. Use for desktop readiness, a shared visible browser, Desktop Sharing handoffs, repeated permission/unlock prompts, or control that fails after a helper restart or reboot. Also use for browser-security sign-in rejections or unfamiliar authentication blocks during a desktop handoff. Covers session access, accessibility, targeting, capture, portal input, keyrings, locking, and idle sleep.
+disable-model-invocation: true
+disable-router-invocation: true
+activation: manual
 ---
 
 # Ubuntu desktop computer use
@@ -23,7 +26,7 @@ Read [templates/README.md](templates/README.md) for the disposable native [point
 
 ## 1. Establish the target and authority
 
-Call the Skill tool with "computer-use-linux" for the current tool procedures. For a new staged conversational setup, call the Skill tool with "computer-use-wizard"; it owns human handoffs, secret handling, and stage approvals. If that wizard called this skill to resolve a blocker, retain its current stage and return there after readiness is verified; do not start another wizard.
+Call the Skill tool with "computer-use-linux" for the current tool procedures. For a new staged conversational setup, read `~/.agents/skills/computer-use-wizard/SKILL.md`; it owns human handoffs, secret handling, and stage approvals. If that wizard called this skill to resolve a blocker, retain its current stage and return there after readiness is verified; do not start another wizard.
 
 Inspect before modifying. Discover the desktop user and target application through available tools; ask only for missing or ambiguous information. Minimize human Ubuntu UI interaction: perform routine setup/diagnostics within the request, collect missing non-secret details in chat, and hand over only the smallest genuinely human-only step. Confirm human screen access when an unlock or portal prompt is actually needed; SSH/Herdr alone does not show that prompt.
 

@@ -1,6 +1,9 @@
 ---
 name: gherkin
 description: 'Shared Gherkin scenario rules. Use when authoring or reviewing .feature scenarios, including through ATDD or a custom Gherkin profile.'
+activation: manual
+disable-model-invocation: true
+disable-router-invocation: true
 ---
 
 # Gherkin scenario structure

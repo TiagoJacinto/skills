@@ -2,6 +2,8 @@
 name: ubuntu-machine-configuration
 description: Inspect Ubuntu automatic login and configure the Ubuntu portion of Wake-on-LAN, with verified limits and safety gates.
 disable-model-invocation: true
+disable-router-invocation: true
+activation: manual
 ---
 
 # Ubuntu machine configuration
@@ -21,7 +23,7 @@ Handle these host settings separately from Computer Use setup. Do only the reque
 5. Read back the changed values. Report saved configuration separately from observed behavior. Existing automatic-login settings do not establish a successful next boot.
 6. Stop when the requested configuration is verified, or record the blocker. A real wake test requires a confirmed sender, BIOS state, explicit power-operation approval, and a local recovery plan. Respect the user's prior deferral unless they ask to resume.
 
-For Computer Use installation, graphical-session access, screen-lock configuration needed for desktop availability, accessibility, window control, screenshot permissions, and input readiness, call the Skill tool with "ubuntu-desktop-computer-use" instead.
+For Computer Use installation, graphical-session access, screen-lock configuration needed for desktop availability, accessibility, window control, screenshot permissions, and input readiness, read `~/.agents/skills/ubuntu-desktop-computer-use/SKILL.md` instead.
 
 ## What did not work / limits to preserve
 

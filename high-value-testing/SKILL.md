@@ -1,6 +1,9 @@
 ---
 name: high-value-testing
 description: 'High-value testing: requirements and scenario bindings for application-boundary acceptance tests. Use when designing, implementing, or reviewing high-value tests, whether or not the work uses TDD.'
+activation: manual
+disable-model-invocation: true
+disable-router-invocation: true
 ---
 
 # High-value testing

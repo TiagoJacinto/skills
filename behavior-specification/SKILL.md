@@ -1,6 +1,9 @@
 ---
 name: behavior-specification
 description: 'Behavior specification: decide and describe the behavior to test through context, action, observable outcome, concrete examples, and behavior names. Use when authoring or revising scenarios or test descriptions.'
+activation: manual
+disable-model-invocation: true
+disable-router-invocation: true
 ---
 
 # Behavior specification

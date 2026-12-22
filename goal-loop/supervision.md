@@ -15,8 +15,8 @@ delegates fixes to the workers its rows in `Coordination` name.
   supervisor logs its interventions there. Save the final goal text there
   under `Goal text`; the supervisor sets the goal from it.
 - The supervisor must read the goal session and send it messages. Check that
-  the chosen harnesses allow both, such as T3 threads through `t3_thread_read`
-  and `t3_thread_send`. Where the supervisor can only read, each message
+  the chosen harnesses allow both; in T3 Code, see
+  [`t3-code.md`](t3-code.md#sessions). Where the supervisor can only read, each message
   becomes a relay through the user, which is a human checkpoint; prefer placing
   both sessions where it can message (see Capabilities).
 
@@ -36,26 +36,18 @@ Complete when: you have run the contract's Validate checks yourself and they sho
 
 ## Start
 
-This session starts only the supervisor; the supervisor starts the goal loop,
-so it is watching from the loop's first turn.
+Create the sessions as
+[`session-strategy.md`](session-strategy.md#starting-each-strategy) describes.
+Then start only the supervisor's goal, `/goal <supervisor goal text>` for
+Claude Code; the supervisor starts the goal loop, so it watches from the
+loop's first turn. For a later start time, schedule that goal message instead
+(see [`scheduling.md`](scheduling.md#scheduled-start)).
 
-1. **Create the goal session** with the harness, model, and effort the
-   contract names, bound to the worktree its `Workspaces` field names, without
-   starting its goal. Use this authoring session instead only when it holds
-   state the contract cannot carry, such as a login made inside it.
-2. **Start the supervisor** with the harness, model, and effort its
-   `Supervisor` field names, in the folder `Workspaces` names, and its goal as
-   the first message through that harness's goal start, such as
-   `/goal <supervisor goal text>` for Claude Code. Use a tool that starts a
-   session there, such as `t3_thread_launch`. When no tool here can start it,
-   give the user the exact launch command and goal text to run in a new
-   session. For a later start time, create the supervisor session without its
-   goal, and schedule that goal message (see Scheduled start in
-   [`SKILL.md`](SKILL.md#scheduled-start)).
-3. **Confirm** the supervisor's goal is active, or the scheduled start's run
-   time. Record its session reference in the `Supervisor` field. When this
-   session is the goal session, end this turn; the supervisor sets the goal
-   here once the turn ends.
+Record the supervisor's session reference in the `Supervisor` field, and
+confirm its goal is active or the scheduled start's run time. When this
+session is the goal session, end this turn; the supervisor sends `/compact`
+and `/goal` here, and the user runs neither. When this session is the
+supervisor, end this turn; the user runs its `/compact` and `/goal` here.
 
 ## Updates
 

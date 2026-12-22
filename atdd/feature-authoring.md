@@ -2,7 +2,7 @@
 
 Use this reference when deciding scenario coverage or writing Gherkin.
 
-Before authoring or reviewing scenarios, call the Skill tool with "gherkin" for shared scenario structure and state-versus-input rules.
+Before authoring or reviewing scenarios, read ~/.agents/skills/gherkin/SKILL.md for shared scenario structure and state-versus-input rules.
 
 ## Scenario coverage
 
@@ -39,12 +39,8 @@ Feature: Shopping cart
     And the cart contains 1 product
 ```
 
-## Approval and test path
+## Writing and test path
 
-Show the exact proposed Gherkin before implementing changed scenarios: name each target feature-file path, show edits to existing content as a unified diff, and show entirely new content in a `gherkin` block. Ask **"Approve the proposed feature-file changes?"** Revise and re-present until the user explicitly approves the exact Gherkin for each target path. For a requested plan, scenario approval precedes the implementation plan. Approved scenarios are the implementation source of truth.
+Write the new or updated `.feature` changes directly and commit them ahead of implementation so scenarios remain the implementation source of truth (reviewers verify them against the spec or stories).
 
-After approval, write the approved feature-file changes. When invoked through `atdd`, return to ATDD without asking whether to use high-value tests. Otherwise ask **"Do you want high-value tests for these scenarios? I recommend using the `hvtdd` skill. (Yes/no; you can choose a different approach.)"**
-
-- Yes without another approach: Call the Skill tool with "hvtdd".
-- A specified alternative takes precedence.
-- No proceeds without high-value tests.
+When invoked through `atdd`, return to ATDD without asking whether to use high-value tests. Otherwise read ~/.agents/skills/hvtdd/SKILL.md unless the user specified another test approach.

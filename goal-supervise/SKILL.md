@@ -5,6 +5,9 @@ description: >-
   until the goal completes, and resolve its blockers yourself. Use when a goal
   contract names you as its supervisor, or the user asks to supervise or
   unstick a goal session.
+activation: model
+disable-model-invocation: false
+disable-router-invocation: false
 ---
 
 # Supervise a goal
@@ -44,8 +47,8 @@ by calling the Skill tool with "choose-orchestration".
 3. **Start the loop** when its goal is not yet active. Wait for the goal
    session to be idle, then send its goal start with the contract's
    `Goal text`, such as `/goal <text>`, through `t3_thread_send` or the
-   harness's equivalent. When the session already holds an earlier
-   conversation, send its compaction command, such as `/compact`, first.
+   harness's equivalent. When the contract's `Sessions` field names the goal
+   session compact, send its compaction command, such as `/compact`, first.
    Confirm the goal is set, such as by a `Goal set:` reply. When you cannot
    message the session, give the user the exact commands to run there.
 4. **Wait** for the goal session to end a turn, stop, or post a message, with a

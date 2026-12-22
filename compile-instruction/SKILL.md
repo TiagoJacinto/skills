@@ -1,11 +1,16 @@
 ---
 name: compile-instruction
-description: Compile one written instruction into the smallest executable command, code, configuration rule, or automated check. Use when asked to make prose directly runnable or mechanically enforced rather than leave it as documentation.
+description: Compile one written instruction or policy into the smallest executable command, code, configuration rule, or automated check. Use when asked to make prose directly runnable or mechanically enforced, or to turn a policy into deterministic policy as code, rather than leave it as documentation.
+disable-model-invocation: true
+disable-router-invocation: true
+activation: dependency
 ---
 
 # Compile instruction
 
 Turn the instruction into an **executable** artifact and run or wire it where the user expects.
+
+**Policy branch:** if the instruction is a policy that must hold at a decision point, read [POLICY-AS-CODE.md](POLICY-AS-CODE.md) and follow it instead of steps 1–4.
 
 ## 1. Fix the contract
 

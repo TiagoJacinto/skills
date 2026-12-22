@@ -1,6 +1,9 @@
 ---
 name: idiot-boss
 description: Run the idiot-boss orchestration approach when a cheaper coordinator handles logistics and light QA while stronger models own planning, design, and technical judgment.
+disable-model-invocation: true
+disable-router-invocation: true
+activation: dependency
 ---
 
 # Idiot-boss orchestration

@@ -1,6 +1,9 @@
 ---
 name: computer-use-wizard
 description: "Run a step-by-step wizard inside the agent conversation, using Computer Use to operate apps and pausing for human input and approvals. Use for guided setup, credential or CI configuration, migrations, and cutovers when the user wants an in-session walkthrough rather than an interactive Bash script."
+disable-model-invocation: true
+disable-router-invocation: true
+activation: manual
 ---
 
 # Computer Use Wizard
@@ -68,7 +71,7 @@ Before you promise desktop work, tell the user in one line which capabilities pa
 
 Follow the host's tool routing: use native Computer Use for desktop apps, dialogs, and host-controlled surfaces; use `agent_browser` for website navigation and forms where browser automation is required or preferred. If the user specifically requires desktop-only control but host rules require browser tools, explain the constraint before proceeding. Preserve the same conversational stages across tools.
 
-If Computer Use setup or readiness fails on Ubuntu GNOME—including repeated prompts, failures after restart, missing tools, unavailable targeting, failed/black capture, or locking/idle sleep—stop before input and call the Skill tool with "ubuntu-desktop-computer-use". Record the current stage, unmet outcome, and exact next task action. Loading that skill does not authorize installation, security-setting changes, or disruptive actions. Recheck the required capabilities through the actual control route, then resume that same stage; do not restart the journey or create a nested wizard.
+If Computer Use setup or readiness fails on Ubuntu GNOME—including repeated prompts, failures after restart, missing tools, unavailable targeting, failed/black capture, or locking/idle sleep—stop before input and read `~/.agents/skills/ubuntu-desktop-computer-use/SKILL.md`. Record the current stage, unmet outcome, and exact next task action. Loading that skill does not authorize installation, security-setting changes, or disruptive actions. Recheck the required capabilities through the actual control route, then resume that same stage; do not restart the journey or create a nested wizard.
 
 If window identity remains ambiguous or access still needs human permission, identify the exact missing clarification or consent and pause the affected operation. Preserve unsaved work and keep installations within the requested setup and host authorization rules. Diagnose recoverable control problems before asking the human to take over; continue independent authorized work while blocked. If control remains unavailable, explain the concrete limitation and offer the smallest manual action, not the entire stage or an interactive shell wizard.
 
