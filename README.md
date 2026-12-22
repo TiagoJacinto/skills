@@ -46,7 +46,6 @@ Browse the collection on [skills.sh](https://skills.sh/tiagojacinto/skills).
 - [retro](retro/SKILL.md): review a finished session for improvements.
 - [goal-loop](goal-loop/SKILL.md): agree on the contract for a long-running agent goal.
 - [goal-supervise](goal-supervise/SKILL.md): supervise a goal running in another session.
-- [choose-orchestration](choose-orchestration/SKILL.md): decide who coordinates, implements, and reviews.
 - [idiot-boss](idiot-boss/SKILL.md): let a cheaper coordinator run logistics while stronger models own the judgment.
 - [computer-use-wizard](computer-use-wizard/SKILL.md): walk through a setup in the conversation, operating apps and pausing for your input.
 - [ubuntu-desktop-computer-use](ubuntu-desktop-computer-use/SKILL.md): observe and control an Ubuntu desktop.
@@ -62,7 +61,7 @@ Use your project's test runner and dependencies. The collection does not install
 
 Most skills run only when you invoke them by name. Some read others from `~/.agents/skills`, so a global install works best.
 
-`choose-orchestration` is tuned to one person's setup: it uses companion skills and a quota script that are not published here. The setup templates also mention optional engineering workflows outside this collection. Those references do not mean those skills are included here.
+`goal-loop` and `goal-supervise` mention `choose-orchestration`, a private skill for picking models; choose them yourself instead. The setup templates also mention optional engineering workflows outside this collection. Those references do not mean those skills are included here.
 
 ## Maintain this collection
 
