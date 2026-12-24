@@ -36,7 +36,7 @@ Use the smallest form the target environment executes directly:
 
 Prefer an existing project command, standard-library primitive, or native configuration over a new dependency or abstraction. If the instruction names no destination, return a self-contained command in the environment already in use. If there is no target environment, choose the most portable available form and name its runtime.
 
-For repository enforcement, invoke the `automated-checks` skill rather than duplicating hook or CI policy here.
+For repository enforcement, read ~/.agents/skills/automated-checks/SKILL.md and follow it rather than duplicating hook or CI policy here.
 
 ## 3. Compile
 

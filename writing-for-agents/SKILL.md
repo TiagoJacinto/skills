@@ -9,7 +9,7 @@ disable-router-invocation: false
 Reference for any document an agent consumes (skills, `AGENTS.md` / `CLAUDE.md`, linked docs).
 
 - When authoring or editing a skill: read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) (frontmatter, installed skills, invocation, router skills, splitting by invocation).
-- When a rule can be made runnable or mechanically enforced instead of prose: Call the Skill tool with "compile-instruction".
+- When a rule can be made runnable or mechanically enforced instead of prose: Read ~/.agents/skills/compile-instruction/SKILL.md and follow it.
 
 ## Context pointers and loads
 

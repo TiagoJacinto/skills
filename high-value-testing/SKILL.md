@@ -14,11 +14,11 @@ Use these requirements for high-value acceptance tests. They describe the select
 
 Use the acceptance-test runner for the concrete acceptance examples.
 
-Cover successes and failures in extreme detail, including every meaningful edge case in scope. A use case normally earns many high-value unit tests.
+Cover the successes, failures and meaningful edge cases in scope. A use case normally earns many high-value unit tests.
 
 ## Collaborators
 
-Exercise the agreed public seams with real collaborators. Use no mocks.
+Exercise the agreed public seams with real collaborators inside the application. At outgoing adapters, use hand-written in-memory spies. Use no mocking library.
 
 ## Verification-mode annotation
 

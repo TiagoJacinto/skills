@@ -29,13 +29,3 @@ For Computer Use installation, graphical-session access, screen-lock configurati
 
 - Treating GDM automatic login as a bypass for disk encryption or keyring prompts: neither was established or configured by this workflow.
 - Treating `magic` / `Wake-on: g` as a successful wake: these verify only Ubuntu configuration, not firmware, delivery of a wake packet, or recovery from power-off.
-
-## Source evidence
-
-A local session record documented these historical checks; it is not included in this package.
-
-- Lines 208–224: inspected GDM and discovered existing automatic login. Next-boot behavior was not tested. The accompanying screen-lock work is recorded under `ubuntu-desktop-computer-use`.
-- Lines 596–615: inspected an Ethernet adapter; configured saved `magic` and live `Wake-on: g`; verified network remained connected.
-- Lines 621–627: BIOS, sender setup, and wake tests remained pending; the user explicitly deferred further Wake-on-LAN setup.
-
-These are historical checks, not a claim that current machine settings or end-to-end wake behavior have just been tested.
