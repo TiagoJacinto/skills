@@ -22,7 +22,7 @@ tool-source: <repo URL>  # only when it documents an installed tool: where the t
 tool-version: <command>  # with tool-source: prints the installed version
 ```
 
-Leave out `disable-model-invocation` and `disable-router-invocation`: they are generated from `activation`. After creating or editing a skill, run `node ~/.agents/skill-router/check-skills.mjs`: it generates them, checks the frontmatter and the references between skills, and explains each problem. Where that script doesn't exist, set `disable-model-invocation: true` by hand for every value except `model`.
+Leave out `disable-model-invocation` and `disable-router-invocation`: they are generated from `activation`. After creating or editing a skill, run `node ~/.agents/context-router/check-skills.mjs`: it generates them, checks the frontmatter and the references between skills, and explains each problem. Where that script doesn't exist, set `disable-model-invocation: true` by hand for every value except `model`.
 
 ### activation
 
@@ -46,11 +46,11 @@ Choose by who notices the need:
 - **Only other skills use it** → `dependency`. It behaves like `manual`; the label records who is expected to load it. Shared reference can also live in a plain file outside the skill system.
 - **It is retired** → `deprecated`. Leave it out of bulk audits and edits.
 
-When two values still fit, read `~/.agents/skill-router/ACTIVATION-MATRIX.md` if it exists.
+When two values still fit, read `~/.agents/context-router/ACTIVATION-MATRIX.md` if it exists.
 
 ### Changing activation
 
-Run `node ~/.agents/skill-router/set-activation.mjs <skill> <activation>`. It makes the change and prints what that particular change leaves for you to do, with the lines to edit. `--dry-run` only prints. Where that script doesn't exist, change the field, rewrite the description for its new reader, and update every reference to the skill.
+Run `node ~/.agents/context-router/set-activation.mjs <skill> <activation>`. It makes the change and prints what that particular change leaves for you to do, with the lines to edit. `--dry-run` only prints. Where that script doesn't exist, change the field, rewrite the description for its new reader, and update every reference to the skill.
 
 ### kind
 
