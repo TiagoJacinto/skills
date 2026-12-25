@@ -3,12 +3,13 @@ name: writing-for-agents
 description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
 activation: model
 disable-model-invocation: false
-disable-router-invocation: false
+disable-router-invocation: true
+source: https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents
 ---
 
 Reference for any document an agent consumes (skills, `AGENTS.md` / `CLAUDE.md`, linked docs).
 
-- When authoring or editing a skill: read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) (frontmatter, installed skills, invocation, router skills, splitting by invocation).
+- When authoring or editing a skill: read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) (frontmatter: `activation` and changing it, `kind`, `source`; installed skills, splitting by invocation, index skills).
 - When a rule can be made runnable or mechanically enforced instead of prose: Read ~/.agents/skills/compile-instruction/SKILL.md and follow it.
 
 ## Context pointers and loads
@@ -18,10 +19,24 @@ Always-loaded text (skill descriptions, `AGENTS.md` lines) spends **context load
 - Sharpen a pointer's wording before inlining its target.
 - Front-load the leading word; keep one trigger per distinct branch (collapse synonyms); cut identity the body already carries.
 
+## Conditional instructions
+
+Text that applies only in some situations is a **branch**. Every reader pays for all the branches and needs one of them. Signs of a branch: "if", "when", "unless" or "only for"; a list or table with one entry per case; a rule for moving from one state to another, or for one tool, environment or file type.
+
+For each branch, ask who can tell that its condition holds:
+
+- **Code, from an input the agent can name** (from what to what, which type, which provider) → a command that holds the switch. It does the mechanical part and prints only the matching case's instructions. The document keeps the command and when to run it.
+- **Code, from something the agent does** (runs a command, edits a file) → a hook that enforces or shows the rule at that moment.
+- **Only the agent, by judgement** → keep the condition visible and put the instruction behind a context pointer. Leave it inline when it is about as short as the pointer.
+
+For the first two, read ~/.agents/skills/compile-instruction/SKILL.md and follow it.
+
 ## Invoking other skills
 
-- **Model-invoked** (in catalog): `Call the Skill tool with "<skill_name>".` or `Call the Skill tool <n> times, for "<skill_1>", "<skill_2>", ..., and "<skill_n>".`
-- **`disable-model-invocation: true`**: `Read ~/.agents/skills/<skill_name>/SKILL.md.` (global) or `Read .agents/skills/<skill_name>/SKILL.md.` (repo); list multiple paths in one `Read` instruction.
+Reference another skill when this skill makes some specific use of it, not just because the two are related.
+
+- **`activation: model`** (in catalog): `Call the Skill tool with "<skill_name>".` or `Call the Skill tool <n> times, for "<skill_1>", "<skill_2>", ..., and "<skill_n>".`
+- **Any other `activation`** (`disable-model-invocation: true`): `Read ~/.agents/skills/<skill_name>/SKILL.md.` (global) or `Read .agents/skills/<skill_name>/SKILL.md.` (repo); list multiple paths in one `Read` instruction.
 - Use ordinary paths or Markdown links for non-skill files. State only the invocation and trigger condition; the target owns its own rules and procedure.
 
 ## Information hierarchy

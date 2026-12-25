@@ -4,6 +4,7 @@ description: Shared vocabulary for designing deep modules. Use when the user wan
 activation: manual
 disable-model-invocation: true
 disable-router-invocation: true
+source: https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/codebase-design
 ---
 
 # Codebase Design

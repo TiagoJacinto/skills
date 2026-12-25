@@ -4,6 +4,7 @@ description: 'Testing taxonomy: test purposes, levels, verification modes, and d
 activation: manual
 disable-model-invocation: true
 disable-router-invocation: true
+source: https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/tdd/SKILL.md#anti-patterns
 ---
 
 # Testing model
@@ -75,6 +76,8 @@ expect(contactListAPISpy.getTimesMethodCalled("addEmailToList")).toEqual(1)
 An adapter can have different views at different test boundaries. As a Level 2 subject, a stateful adapter is verified through the state it retains. As a Level 3 collaborator, an outgoing adapter is an Indirect Input & Output System used to verify the application's communication with it rather than the adapter's correctness. A repository is one example: at Level 2, verify the state it retains; at Level 3, its queries supply indirect input and its recorded saves expose indirect output.
 
 ## Adapter test doubles
+
+A double may only return, raise or write what the real dependency could. Take its behavior from an independent source: a recorded response, the dependency's docs or types, or a contract test. Otherwise the test passes against behavior that doesn't exist.
 
 **Outgoing adapters** (repositories, gateways, notification senders, and others): prefer a hand-written in-memory spy. It implements the production interface, supplies controlled indirect input, and records outgoing calls for later inspection:
 

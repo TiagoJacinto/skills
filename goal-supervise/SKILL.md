@@ -7,7 +7,7 @@ description: >-
   unstick a goal session.
 activation: model
 disable-model-invocation: false
-disable-router-invocation: false
+disable-router-invocation: true
 ---
 
 # Supervise a goal

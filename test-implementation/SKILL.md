@@ -4,6 +4,11 @@ description: 'Test implementation: turn specified behavior into executable setup
 activation: manual
 disable-model-invocation: true
 disable-router-invocation: true
+source:
+  - https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/tdd/SKILL.md#seams-where-tests-go
+  - https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/tdd/SKILL.md#anti-patterns
+  - https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/tdd/tests.md
+  - https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/tdd/mocking.md#designing-for-mockability
 ---
 
 # Test implementation
@@ -20,7 +25,7 @@ A **seam** is the public boundary you test at: the interface where you observe b
 
 **Test only at pre-agreed seams.** Before writing any test, write down the seams under test. Seams agreed in the spec, ticket or test plan are already confirmed. Otherwise confirm them with the user. In an unattended run, use the highest existing seam and name it in the PR. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
 
-Ask: "What's the public interface, and which seams should we test?"
+Ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
 
 When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose): Read ~/.agents/skills/codebase-design/SKILL.md. Use the module, interface, depth, seam, adapter, leverage, and locality vocabulary.
 

@@ -1,34 +1,76 @@
 # Skill mechanics
 
-The skill-specific branch of [`writing-for-agents`](SKILL.md): what changes when the document is a skill (frontmatter, editing installed skills, the invocation choice, and router skills). Everything else about writing it is the universal reference in `SKILL.md`.
+The skill-specific branch of [`writing-for-agents`](SKILL.md): what changes when the document is a skill (frontmatter, editing installed skills, splitting, and index skills). Everything else about writing it is the universal reference in `SKILL.md`.
 
 ## Before creating or extending a skill
 
-Search project and global skills for the intended outcome, including user-invoked skills omitted from the catalog. Read likely matches and compare when they run, what they deliver and which steps they own.
+Search project and global skills for the intended outcome, including non-`model` skills omitted from the catalog. Read likely matches and compare when they run, what they deliver and which steps they own.
 
 - Same outcome and trigger → extend the existing editable skill. Put provider, domain or mode differences behind conditional references.
 - Shared steps across distinct outcomes → reference one authoritative procedure from each consumer.
 - Create a separate skill only when its trigger and outcome are independently useful. Check who manages an existing skill before editing it.
 
+## Frontmatter
+
+```yaml
+name: <folder name>
+description: <see activation>
+activation: model | router | manual | dependency | deprecated
+kind: [analysis]        # only when it applies
+source: <pinned URL>    # only when copied or adapted
+```
+
+Leave out `disable-model-invocation` and `disable-router-invocation`: they are generated from `activation`. After creating or editing a skill, run `node ~/.agents/skill-router/check-skills.mjs`: it generates them, checks the frontmatter and the references between skills, and explains each problem. Where that script doesn't exist, set `disable-model-invocation: true` by hand for every value except `model`.
+
+### activation
+
+`activation` decides which ways of needing a skill load it:
+
+| `activation` | Agent notices mid-task | User's prompt matches | Another skill needs it | User types its name |
+|---|---|---|---|---|
+| `model` | loads | – | Skill tool | loads |
+| `router` | – | loads | by path | loads |
+| `manual` | – | – | by path | loads |
+| `dependency` | – | – | by path (its main use) | loads |
+| `deprecated` | – | – | only from deprecated skills | loads |
+
+The prompt router is a hook that reads each user prompt and injects the matching `router` skills. It never sees a need that arises mid-task.
+
+Choose by who notices the need:
+
+- **Only the agent can, mid-task** → `model`. Its description costs context every turn, so write trigger branches and nothing else.
+- **The user's prompt shows it** → `router` for a narrow skill, `model` for one needed often. A `router` description uses the words a user would type; keep the body small, since a match can inject all of it.
+- **It should run only when asked** → `manual`. The description is a one-line summary for the user.
+- **Only other skills use it** → `dependency`. It behaves like `manual`; the label records who is expected to load it. Shared reference can also live in a plain file outside the skill system.
+- **It is retired** → `deprecated`. Leave it out of bulk audits and edits.
+
+When two values still fit, read `~/.agents/skill-router/ACTIVATION-MATRIX.md` if it exists.
+
+### Changing activation
+
+Run `node ~/.agents/skill-router/set-activation.mjs <skill> <activation>`. It makes the change and prints what that particular change leaves for you to do, with the lines to edit. `--dry-run` only prints. Where that script doesn't exist, change the field, rewrite the description for its new reader, and update every reference to the skill.
+
+### kind
+
+A label for searching; no tool acts on it. Add it when the skill itself names what it analyses (codebase, app, docs, machine) and leads to improvements there:
+
+- `[analysis]`: reports findings; fixes only if asked or approved.
+- `[analysis, fix]`: also makes the changes as part of the job.
+
+Omit it when the user must bring the object (a bug, a text, a metric), when the skill reviews work done, or when it proposes no improvements.
+
+### source
+
+When a skill is copied or adapted from a repository, record its origin in front matter as a commit-pinned URL: `source: https://github.com/<owner>/<repo>/tree/<40-character commit>/<skill folder>`. When only parts were used, list each part as a `blob` URL to the file, with `#<heading-anchor>` for a single section. The commit is the last upstream version reviewed. `source` names where the skill started; the local copy may differ freely. Keep `source` when editing the skill; omit it for original skills.
+
 ## Editing an installed skill
 
-Before editing a skill in `~/.agents/skills/`, check whether it is installed via `npx skills` (listed in `~/.agents/.skill-lock.json`). If it is, uninstall it from `npx skills` first (preserving the local copy you intend to edit, or removing its lockfile entry) so future `npx skills update` runs do not overwrite your changes.
-
-## Invocation
-
-Two choices, trading the two loads:
-
-- A **model-invoked** skill keeps a `description`, so the agent can discover and fire it autonomously, and other documents can invoke it via the Skill tool. You can still type its name: model-invocation always _includes_ user reach; a description only ever adds agent discovery, never removes the human's. The description is the skill's top-level context pointer, forced to stay loaded at all times: permanent context load in exchange for autonomous discoverability. Mechanics: omit `disable-model-invocation`, and write a model-facing description carrying the trigger branches (the pointer-writing rules in `SKILL.md` apply in full).
-- A **user-invoked** skill strips the description from the agent's skill catalog: the agent won't discover it on its own and cannot invoke it via the Skill tool, while the human can still type its name, and `AGENTS.md` or another skill can still reach it by pointing to its `SKILL.md` path (see `Invoking other skills` in `SKILL.md`). Zero catalog context load; when triggered only by hand, it spends cognitive load (you are the index). Mechanics: set `disable-model-invocation: true`; the `description` becomes human-facing: a one-line summary, trigger lists stripped.
-
-Decide by reach: if the agent should discover and fire the skill autonomously from the catalog (without an explicit pointer), keep it model-invoked. If it should only be reached when explicitly referenced in `AGENTS.md` or another skill, or when the user invokes it by hand, set `disable-model-invocation: true` so it pays no catalog context load, and point to its `SKILL.md` path.
-
-Shared reference that multiple skills need can live in a user-invoked skill (reached by `SKILL.md` path) or in a plain reference file outside the skill system.
+Before editing a skill in `~/.agents/skills/`, check whether it is installed via `npx skills` (listed in `~/.agents/.skill-lock.json`). If it is, uninstall it from `npx skills` first (preserving the local copy you intend to edit, or removing its lockfile entry) so future `npx skills update` runs do not overwrite your changes. Before removing the entry, record its origin as `source`.
 
 ## Splitting by invocation
 
-The invocation cut of splitting (the sequence cut lives in `SKILL.md`): split off a model-invoked skill only when you have a distinct leading word that should trigger it autonomously (a trigger word you actually use in your prompts). You pay context load for the new always-loaded description, so that autonomous reach has to be worth it.
+The invocation cut of splitting (the sequence cut lives in `SKILL.md`): split off a `model` skill only when you have a distinct leading word that should trigger it autonomously (a trigger word you actually use in your prompts). You pay context load for the new always-loaded description, so that autonomous reach has to be worth it.
 
-## Router skills
+## Index skills
 
-When user-invoked skills multiply past what you can remember, that piled-up cognitive load is cured by a **router skill**: one user-invoked skill that names the others, their `SKILL.md` paths, and when to reach for each, so the human has one skill to remember instead of many and the agent can read the chosen skill's `SKILL.md` directly.
+When `manual` skills multiply past what you can remember, that piled-up cognitive load is cured by an **index skill**: one `manual` skill that names the others, their `SKILL.md` paths, and when to reach for each, so the human has one skill to remember instead of many and the agent can read the chosen skill's `SKILL.md` directly.

@@ -31,7 +31,8 @@ Use the smallest form the target environment executes directly:
 
 - a command for an immediate action;
 - code for behavior used by a program;
-- native configuration for a tool-owned rule; or
+- native configuration for a tool-owned rule;
+- a command that takes the situation as input and prints only the matching instructions, for guidance that branches on something code can evaluate; or
 - an automated check when a violation must be rejected.
 
 Prefer an existing project command, standard-library primitive, or native configuration over a new dependency or abstraction. If the instruction names no destination, return a self-contained command in the environment already in use. If there is no target environment, choose the most portable available form and name its runtime.

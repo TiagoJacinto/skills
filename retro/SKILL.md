@@ -4,6 +4,7 @@ description: "Conduct a retrospective on a coding session."
 disable-model-invocation: true
 disable-router-invocation: true
 activation: manual
+source: https://github.com/mattpocock/skills/tree/b6bfc4e8dc8520259ea3f8a396e37a36bc85deb6/skills/engineering/retro
 ---
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.

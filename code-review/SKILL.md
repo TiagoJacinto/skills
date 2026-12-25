@@ -4,35 +4,36 @@ description: "Review the changes since a fixed point (commit, branch, tag, or me
 activation: manual
 disable-model-invocation: true
 disable-router-invocation: true
+source: https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/code-review
 ---
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+Two-axis review of the changes since a fixed point the user supplies:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context; this skill aggregates their findings.
+Both axes run as **parallel sub-agents** so they don't pollute each other's context; this skill aggregates their findings. Start every sub-agent with a fresh context window.
 
-The issue tracker should have been provided to you. If `docs/agents/issue-tracker.md` is missing, tell the user to run `/setup-engineering-skills`.
+The issue tracker should have been provided to you. If not, tell the user to run `/setup-engineering-skills`.
 
 ## Process
 
 ### 1. Pin the fixed point
 
-The user's fixed point is a commit SHA, branch, tag, `main`, `HEAD~5`, etc.; ask if they gave none. Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot: compared against the merge-base), plus `git log <fixed-point>..HEAD --oneline`. Confirm the ref resolves (`git rev-parse <fixed-point>`) and the diff is non-empty, so a bad ref or empty diff fails here, not inside two parallel sub-agents.
+The user's fixed point is a commit SHA, branch, tag, `main`, `HEAD~5`, etc.; ask if they gave none. The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log <fixed-point>..HEAD --oneline`. Confirm the ref resolves (`git rev-parse <fixed-point>`) and the diff is non-empty, so a bad ref or empty diff fails here, not inside two parallel sub-agents.
 
 ### 2. Identify the spec source
 
 In this order:
 
-1. Issue references in commit messages (`#123`, `Closes #45`, GitLab `!67`), fetched via the workflow in `docs/agents/issue-tracker.md`.
+1. Issue references in commit messages (`#123`, `Closes #45`, GitLab `!67`), fetched via the workflow in the tracker doc.
 2. A path the user passed.
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
 4. Otherwise ask the user where the spec is. If there is none, the **Spec** sub-agent skips and reports "no spec available".
 
 ### 3. Identify the standards sources
 
-Anything in the repo documenting how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md`.
+Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
 
 The Standards axis also always carries the **smell baseline**, even when a repo documents nothing: Fowler's code smells (_Refactoring_, ch.3) **Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, Refused Bequest**, matched against the diff. Two rules bind it:
 
@@ -41,15 +42,17 @@ The Standards axis also always carries the **smell baseline**, even when a repo 
 
 ### 4. Spawn both sub-agents in parallel
 
+Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+
 **Standards sub-agent prompt**:
 
-- The full diff command and commit list.
+- Both diff commands and the commit list.
 - The standards-source files from step 3, **plus the smell baseline pasted in full**, names and both rules (the sub-agent has no other access to it).
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Report every finding, each in one or two sentences."
 
 **Spec sub-agent prompt**:
 
-- The diff command and commit list.
+- Both diff commands and the commit list.
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Report every finding, each in one or two sentences."
 
