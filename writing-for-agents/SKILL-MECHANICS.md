@@ -18,6 +18,8 @@ description: <see activation>
 activation: model | router | manual | dependency | deprecated
 kind: [analysis]        # only when it applies
 source: <pinned URL>    # only when copied or adapted
+tool-source: <repo URL>  # only when it documents an installed tool: where the tool is released
+tool-version: <command>  # with tool-source: prints the installed version
 ```
 
 Leave out `disable-model-invocation` and `disable-router-invocation`: they are generated from `activation`. After creating or editing a skill, run `node ~/.agents/skill-router/check-skills.mjs`: it generates them, checks the frontmatter and the references between skills, and explains each problem. Where that script doesn't exist, set `disable-model-invocation: true` by hand for every value except `model`.
@@ -34,12 +36,12 @@ Leave out `disable-model-invocation` and `disable-router-invocation`: they are g
 | `dependency` | – | – | by path (its main use) | loads |
 | `deprecated` | – | – | only from deprecated skills | loads |
 
-The prompt router is a hook that reads each user prompt and injects the matching `router` skills. It never sees a need that arises mid-task.
+The prompt router is a hook that reads each user prompt and picks the matching `router` skills. Claude Code is told to load them with the Skill tool, so they survive compaction; other harnesses get the full text. It never sees a need that arises mid-task.
 
 Choose by who notices the need:
 
 - **Only the agent can, mid-task** → `model`. Its description costs context every turn, so write trigger branches and nothing else.
-- **The user's prompt shows it** → `router` for a narrow skill, `model` for one needed often. A `router` description uses the words a user would type; keep the body small, since a match can inject all of it.
+- **The user's prompt shows it** → `router` for a narrow skill, `model` for one needed often. A `router` description uses the words a user would type; keep the body small, since a match loads all of it.
 - **It should run only when asked** → `manual`. The description is a one-line summary for the user.
 - **Only other skills use it** → `dependency`. It behaves like `manual`; the label records who is expected to load it. Shared reference can also live in a plain file outside the skill system.
 - **It is retired** → `deprecated`. Leave it out of bulk audits and edits.
@@ -62,6 +64,10 @@ Omit it when the user must bring the object (a bug, a text, a metric), when the 
 ### source
 
 When a skill is copied or adapted from a repository, record its origin in front matter as a commit-pinned URL: `source: https://github.com/<owner>/<repo>/tree/<40-character commit>/<skill folder>`. When only parts were used, list each part as a `blob` URL to the file, with `#<heading-anchor>` for a single section. The commit is the last upstream version reviewed. `source` names where the skill started; the local copy may differ freely. Keep `source` when editing the skill; omit it for original skills.
+
+### tool-source and tool-version
+
+When a skill, copied or original, documents an installed app or CLI, record where the tool is released and the command that prints its installed version: `tool-source: https://github.com/<owner>/<repo>` and `tool-version: <tool> --version`. Write the skill for that version; for a copied skill, take the upstream text that matches it. Omit both for tools run at their latest version, such as `npx <tool>@latest`.
 
 ## Editing an installed skill
 

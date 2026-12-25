@@ -9,7 +9,7 @@ source: https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d5
 
 Reference for any document an agent consumes (skills, `AGENTS.md` / `CLAUDE.md`, linked docs).
 
-- When authoring or editing a skill: read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) (frontmatter: `activation` and changing it, `kind`, `source`; installed skills, splitting by invocation, index skills).
+- When authoring or editing a skill: read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) (frontmatter: `activation` and changing it, `kind`, `source`, `tool-source` and `tool-version`; installed skills, splitting by invocation, index skills).
 - When a rule can be made runnable or mechanically enforced instead of prose: Read ~/.agents/skills/compile-instruction/SKILL.md and follow it.
 
 ## Context pointers and loads
@@ -28,6 +28,7 @@ For each branch, ask who can tell that its condition holds:
 - **Code, from an input the agent can name** (from what to what, which type, which provider) → a command that holds the switch. It does the mechanical part and prints only the matching case's instructions. The document keeps the command and when to run it.
 - **Code, from something the agent does** (runs a command, edits a file) → a hook that enforces or shows the rule at that moment.
 - **Only the agent, by judgement** → keep the condition visible and put the instruction behind a context pointer. Leave it inline when it is about as short as the pointer.
+- **A decision model, from the prompt, action or reply** → one Markdown file per rule in `~/.agents/instructions/`: the condition in the `when:` frontmatter field, the rule as the body. The user's router judges the condition and shows only the body, so write a rule that makes sense without its condition. Add `at: reply` when the rule is only about replies. The other fields are at the top of `~/.agents/skill-router/instructions.mjs`. Check the files with `node ~/.agents/skill-router/check-skills.mjs`. `AGENTS.md` holds only what every agent should always see.
 
 For the first two, read ~/.agents/skills/compile-instruction/SKILL.md and follow it.
 

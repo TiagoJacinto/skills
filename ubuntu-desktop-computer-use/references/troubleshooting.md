@@ -79,7 +79,7 @@ Historical completion required an unlocked desktop and human consent: `get_app_s
 
 A new remote-control request may show the **Remote Desktop → Allow Remote Interaction → Share** dialog. Have the human approve it on the Ubuntu desktop, not in SSH. Re-observe and confirm the application result. A sharing indicator or successful tool response is insufficient.
 
-For repeated consent prompts, read [remembered-control.md](remembered-control.md). Saved grants and keyboard input after helper replacement and one actual reboot were subsequently verified. For a lost first pointer click despite restored permission and correct cursor coordinates, read [first-pointer-click.md](first-pointer-click.md). A local 0.7.13 patch passed three cold-helper GTK trials and a Firefox address-bar test. Suspend behavior and another reboot of the new patch remain untested.
+For repeated consent prompts, read [remembered-control.md](remembered-control.md). Saved grants and keyboard input after helper replacement and one actual reboot were subsequently verified. For a lost first pointer click despite restored permission and correct cursor coordinates, read [first-pointer-click.md](first-pointer-click.md). The local patch passed three cold-helper GTK trials on v0.7.77; its Firefox address-bar test was on 0.7.13. Suspend behavior and another reboot of the new patch remain untested.
 
 ## Test application blocked by a moved-drive Chrome lock
 

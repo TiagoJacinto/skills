@@ -4,6 +4,8 @@ description: Set up, diagnose, and verify Pi Computer Use on Ubuntu GNOME. Use f
 disable-model-invocation: true
 disable-router-invocation: true
 activation: manual
+tool-source: https://github.com/agent-sh/computer-use-linux
+tool-version: jq -r .upstreamTag ~/.local/lib/computer-use-linux-desktop-input/build-info.json
 ---
 
 # Ubuntu desktop computer use
@@ -53,10 +55,10 @@ Keep the selected user's normal Pi settings and host workflow. If an approved pe
 
 In Pi, enable `get_app_state`, `list_windows`, `focused_window`, and `doctor` using `computer_use_linux_tools`. Start observation with scoped `get_app_state`, initially without a screenshot when accessibility data is sufficient. Use `doctor` for unresolved readiness details.
 
-If missing, install the native package with authorization:
+If missing, install the native package with authorization. On a host with the private helper from [first-pointer-click.md](references/first-pointer-click.md), keep that helper instead; the npm package bypasses its click fix.
 
 ```bash
-pi install npm:@agent-sh/computer-use-linux
+pi install npm:@avifen/computer-use-linux
 ```
 
 Reload/restart Pi as needed. Native tools do not require an MCP adapter or a separately installed CLI. Do not treat package installation as successful desktop setup.
@@ -99,7 +101,7 @@ Re-observe after changes. Prefer semantic targets; if Chrome exposes only a shal
 
 If an input action opens a **Remote Desktop** permission dialog, stop for the human to enable **Allow Remote Interaction** and click **Share**. Re-observe afterward. Ubuntu **Remote Login** is a different setting and is not a substitute for portal consent.
 
-Tool `ok: true` proves submission, not delivery. For dragging, require an actual drop/event result. When HTML5 drag starts but never drops, read [references/html5-drag-motion.md](references/html5-drag-motion.md): the installed private helper combines source settling and stepped portal motion, verified with cold first-drag drops in Firefox and Chrome. Cross-monitor dragging and another reboot remain unverified.
+Tool `ok: true` proves submission, not delivery. For dragging, require an actual drop/event result. When HTML5 drag starts but never drops, read [references/html5-drag-motion.md](references/html5-drag-motion.md): current versions step portal motion themselves, and the installed private v0.7.77 helper adds source settling, verified with cold first-drag drops in GTK and Chrome. Firefox was verified only on the v0.7.13 helper. Cross-monitor dragging and another reboot remain unverified.
 
 ## 5. Complete the setup
 

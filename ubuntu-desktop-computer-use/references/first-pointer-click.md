@@ -4,13 +4,15 @@ Use this branch when saved pointer permission restores, the compositor cursor re
 
 ## Verified pattern and limits
 
+**Current status, v0.7.77 on GNOME 50.1:** the official release still loses the first click and the first drag of a fresh helper (0 of 3 GTK trials each). With the settling patch, 3 of 3 passed for each. The rest of this section records the original v0.7.13 diagnosis.
+
 On Ubuntu 26.04 / GNOME 50.1 Wayland with Computer Use 0.7.13, a fresh helper's first coordinate click produced no GTK motion/press/release. A subsequent click worked. Numeric-only D-Bus tracing showed the correct monitor coordinate and evdev left-button press/release; the extension's `GetIndicatorState` confirmed the actual cursor coordinate. The internal Mutter failure mechanism was not proven.
 
 A matched-source local patch passed three cold-helper GTK tests, each with exactly one target activation. An unmodified build using the same compiler failed its cold control test. A fresh patched helper's first Firefox address-bar click focused the intended editable control; harmless exact text was read back, never submitted, then cleared. The upstream `remote_desktop::` library tests passed: 34 tests. The new patch has not been tested through another reboot.
 
 ## Installed workaround
 
-- `~/.local/lib/computer-use-linux-desktop-input/computer-use-linux`: private release helper, upstream tag `v0.7.13` plus click settling and the combined drag repair.
+- `~/.local/lib/computer-use-linux-desktop-input/computer-use-linux`: private release helper, upstream tag `v0.7.77` plus settling before the first click and drag. Upstream now steps drag motion itself, so the patch no longer does.
 - `desktop-input.patch` and `build-info.json` in that directory: exact patch and nonsecret provenance/check summary. The installed release passed a fresh-helper GTK click with exactly one press/release/activation.
 - `~/.local/bin/pi-computer-use-linux`: retains the persistence export, then execs this helper with unchanged arguments.
 - The existing global `desktop-control-persistence.ts` extension still selects that wrapper. Installed npm package files and GNOME settings were not modified.
@@ -22,7 +24,7 @@ The patch in `src/remote_desktop.rs::click` sends:
 3. Absolute motion to the **same** requested target.
 4. The existing single press/release sequence, unchanged.
 
-The click component does not replay a click, add button events, move to a second location, or request another permission. The combined helper also repairs portal dragging; read [html5-drag-motion.md](html5-drag-motion.md) when drag starts but never drops. Scroll is unchanged. This is a version-pinned local workaround, not an upstream fix. Recheck native integration compatibility after package upgrades; prefer an upstream fix when one is verified.
+The click component does not replay a click, add button events, move to a second location, or request another permission. The patch settles the drag source the same way; read [html5-drag-motion.md](html5-drag-motion.md) when drag starts but never drops. Scroll is unchanged. This is a version-pinned local workaround, not an upstream fix. Recheck native integration compatibility after package upgrades; prefer an upstream fix when one is verified.
 
 ## Reproduce before changing anything
 
@@ -36,7 +38,7 @@ Keep operational event evidence, numeric traces and verification records in an o
 
 ## Rebuild or roll back
 
-For an authorized rebuild, obtain the matching upstream tag, inspect/apply the stored patch, and build with `cargo build --locked --release --bin computer-use-linux`. The verified build used Rust 1.99.0; the Ubuntu 1.93 compiler failed on upstream `atomic_try_update`. Run `cargo test --locked --lib remote_desktop::`—the binary test target contains zero matching tests. Confirm successful build exit, artifact hash and actual launched executable. Stop the precisely identified helper before replacing its executable; preserve grants and persistence configuration.
+For an authorized rebuild, obtain the matching upstream tag, inspect/apply the stored patch, and build with `cargo build --locked --release --bin computer-use-linux`. The v0.7.77 build used Rust 1.101.0; upstream requires at least 1.95, so Ubuntu's 1.93 compiler is too old. Run `cargo test --locked --lib remote_desktop::`—the binary test target contains zero matching tests. Confirm successful build exit, artifact hash and actual launched executable. Stop the precisely identified helper before replacing its executable; preserve grants and persistence configuration.
 
 To roll back only this workaround, edit the wrapper's `exec` target back to the installed matching bundled binary, then replace only the current Pi-owned helper. Do not remove the persistence export/global extension or delete saved grants. Revalidate input because the old first-click failure can return.
 

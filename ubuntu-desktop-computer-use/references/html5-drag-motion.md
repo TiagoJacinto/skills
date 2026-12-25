@@ -4,6 +4,8 @@ Use when native desktop dragging starts a browser HTML5 drag but the target neve
 
 ## Verified boundary
 
+**Current status, v0.7.77:** upstream sends 20 drag motions, 30ms apart, so the local stepped motion was removed. The installed helper only adds source settling; without it, a fresh helper's first drag is still lost. Three of three cold first drags dropped in GTK and in Chrome. Firefox was not retested. The rest of this section records the original v0.7.13 diagnosis.
+
 On Ubuntu GNOME 50.1 Wayland, the Computer Use 0.7.13 portal drag implementation pressed left, waited 35ms, jumped directly to the endpoint, waited 35ms, and released. Native Firefox and Chrome both failed a minimal text/plain HTML5 source/target fixture.
 
 A temporary matched-source build retained the installed click-only workaround and added 19 intermediate absolute motions, 20ms apart, before the final endpoint motion. Four warm Firefox trials and one warm Chrome trial each recorded exactly one actual target drop. Switching that same build back to the original sequence failed again in Chrome. This establishes the missing continuing motion as the repair at the tested application boundary; it does not establish the exact internal Mutter mechanism or a minimum step count.
