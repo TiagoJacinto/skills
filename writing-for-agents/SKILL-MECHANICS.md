@@ -22,7 +22,7 @@ tool-source: <repo URL>  # only when it documents an installed tool: where the t
 tool-version: <command>  # with tool-source: prints the installed version
 ```
 
-Leave out `disable-model-invocation` and `disable-router-invocation`: they are generated from `activation`. After creating or editing a skill, run `node ~/.agents/context-router/check-skills.mjs`: it generates them, checks the frontmatter and the references between skills, and explains each problem. Where that script doesn't exist, set `disable-model-invocation: true` by hand for every value except `model`.
+Leave out `disable-model-invocation` and `disable-router-invocation`: they are generated from `activation`. After creating or editing a skill, run `bun ~/.agents/context-router/check-skills.ts`: it generates them, checks the frontmatter and the references between skills, and explains each problem. Where that script doesn't exist, set `disable-model-invocation: true` by hand for every value except `model`.
 
 ### activation
 
@@ -50,7 +50,7 @@ When two values still fit, read `~/.agents/context-router/ACTIVATION-MATRIX.md` 
 
 ### Changing activation
 
-Run `node ~/.agents/context-router/set-activation.mjs <skill> <activation>`. It makes the change and prints what that particular change leaves for you to do, with the lines to edit. `--dry-run` only prints. Where that script doesn't exist, change the field, rewrite the description for its new reader, and update every reference to the skill.
+Run `bun ~/.agents/context-router/set-activation.ts <skill> <activation>`. It makes the change and prints what that particular change leaves for you to do, with the lines to edit. `--dry-run` only prints. Where that script doesn't exist, change the field, rewrite the description for its new reader, and update every reference to the skill.
 
 ### kind
 
