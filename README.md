@@ -43,6 +43,7 @@ Browse the collection on [skills.sh](https://skills.sh/tiagojacinto/skills).
 - [automated-checks](automated-checks/SKILL.md): turn a validation into an agent hook, Git hook, or CI gate.
 - [compile-instruction](compile-instruction/SKILL.md): turn one written instruction into a command, rule, or check.
 - [writing-for-agents](writing-for-agents/SKILL.md): write skills, `AGENTS.md`, and other documents for agents.
+- [skill-mechanics](skill-mechanics/SKILL.md): front matter and conventions for adding, creating, and editing skills.
 - [retro](retro/SKILL.md): review a finished session for improvements.
 - [goal-loop](goal-loop/SKILL.md): agree on the contract for a long-running agent goal.
 - [goal-supervise](goal-supervise/SKILL.md): supervise a goal running in another session.
@@ -73,7 +74,7 @@ Issues and contributions are welcome. This is a personal collection with no prom
 
 ## Credits
 
-`code-review`, `codebase-design`, `retro`, `setup-engineering-skills`, `writing-for-agents`, and parts of `tdd` and `test-implementation` are adapted from [mattpocock/skills](https://github.com/mattpocock/skills), MIT licensed, © 2026 Matt Pocock.
+`code-review`, `codebase-design`, `retro`, `setup-engineering-skills`, `skill-mechanics`, `writing-for-agents`, and parts of `tdd` and `test-implementation` are adapted from [mattpocock/skills](https://github.com/mattpocock/skills), MIT licensed, © 2026 Matt Pocock.
 
 ## License
 

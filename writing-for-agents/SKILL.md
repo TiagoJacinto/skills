@@ -1,77 +1,77 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+description: Writing documents for agents. Use when writing or editing the text of a skill, AGENTS.md, CLAUDE.md, or another document agents read.
 activation: model
 disable-model-invocation: false
 disable-router-invocation: true
 source: https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents
 ---
 
-Reference for any document an agent consumes (skills, `AGENTS.md` / `CLAUDE.md`, linked docs).
+How to write any text an agent reads: a skill, `AGENTS.md` / `CLAUDE.md`, a spec, a ticket, a prompt, a linked doc.
 
-- When authoring or editing a skill: read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) (frontmatter: `activation` and changing it, `kind`, `source`, `tool-source` and `tool-version`; installed skills, splitting by invocation, index skills).
-- When a rule can be made runnable or mechanically enforced instead of prose: Read ~/.agents/skills/compile-instruction/SKILL.md and follow it.
+The goal is **predictability**: the agent follows the same process on every run, even when the output differs. The reader already knows general craft, so a sentence earns its place only by changing what the agent does.
 
-## Context pointers and loads
+- When the document is a skill: call the Skill tool with "skill-mechanics".
+- When a rule applies only in some situations, or code could enforce it: read [`CONDITIONAL-RULES.md`](CONDITIONAL-RULES.md).
 
-Always-loaded text (skill descriptions, `AGENTS.md` lines) spends **context load** every turn; pointer-free docs spend human **cognitive load**. Move branch-only material behind a pointer to protect context load.
+## Say only what changes behavior
 
-- Sharpen a pointer's wording before inlining its target.
-- Front-load the leading word; keep one trigger per distinct branch (collapse synonyms); cut identity the body already carries.
+- **Cut no-ops**: delete any sentence the agent would obey by default or that never bears on the task. Delete it whole rather than trimming words. Settle disagreements by running the document, not by debate.
+- **The document is the output**: it holds only what its reader needs to do the work. The process and inputs that produced it stay out.
+- **Leave lookups to the environment**: `package.json`, config, layout, `--help` and tool descriptions stay current; a copy goes stale. Document what the agent cannot find by looking: unwritten conventions, reasons, gotchas.
+- **Single source of truth**: keep each meaning in one place.
 
-## Conditional instructions
+## Write what the reader can't work out
 
-Text that applies only in some situations is a **branch**. Every reader pays for all the branches and needs one of them. Signs of a branch: "if", "when", "unless" or "only for"; a list or table with one entry per case; a rule for moving from one state to another, or for one tool, environment or file type.
+The reader is as capable as you. Whatever you can write from general knowledge, it can decide later, with the real situation in front of it. Writing it down only fixes your guess.
 
-For each branch, ask who can tell that its condition holds:
+What it lacks is what the user wants: the outcome, how to judge it, what is off limits, and facts it can't find. Write those. When you don't know one, find out or ask; don't fill the gap with method or structure.
 
-- **Code, from an input the agent can name** (from what to what, which type, which provider) → a command that holds the switch. It does the mechanical part and prints only the matching case's instructions. The document keeps the command and when to run it.
-- **Code, from something the agent does** (runs a command, edits a file) → a hook that enforces or shows the rule at that moment.
-- **Only the agent, by judgement** → keep the condition visible and put the instruction behind a context pointer. Leave it inline when it is about as short as the pointer.
-- **A decision model, from the prompt, action or reply** → one Markdown file per rule in `~/.agents/instructions/`: the condition in the `when:` frontmatter field, the rule as the body. The user's router judges the condition and shows only the body, so write a rule that makes sense without its condition. Add `at: reply` when the rule is only about replies, and with it `send-back-if:`, a problem to look for in the finished reply, when missing the rule is worth a second reply. Name something visible in the reply ("the reply names a file without linking to it") and try it on good and bad replies. The other fields are at the top of `~/.agents/context-router/instructions.ts`. Check the files with `bun ~/.agents/context-router/check-skills.ts`. `AGENTS.md` holds only what every agent should always see.
+The answer's layout is the reader's to decide too, once it has something to say. Name what the user wants to know, not the sections, order or tables to put it in. Fix a format only when a program or another skill reads the result.
 
-For the first two, read ~/.agents/skills/compile-instruction/SKILL.md and follow it.
+Write a request as connected prose, with a list only for parallel items. Headings are for documents people look things up in; in a request, each one asks to be filled.
 
-## Invoking other skills
+Leave sequence to the reader, with **no numbered steps or phases**. Write ordered steps only for:
 
-Reference another skill when this skill makes some specific use of it, not just because the two are related.
+- local or custom mechanics: exact commands, flags, file formats, handoffs; or
+- a specific sequence failure present in run evidence you have in hand, never assumptions about what agents "commonly" break.
 
-- **`activation: model`** (in catalog): `Call the Skill tool with "<skill_name>".` or `Call the Skill tool <n> times, for "<skill_1>", "<skill_2>", ..., and "<skill_n>".`
-- **Any other `activation`** (`disable-model-invocation: true`): `Read ~/.agents/skills/<skill_name>/SKILL.md.` (global) or `Read .agents/skills/<skill_name>/SKILL.md.` (repo); list multiple paths in one `Read` instruction.
-- Use ordinary paths or Markdown links for non-skill files. State only the invocation and trigger condition; the target owns its own rules and procedure.
+## Make "done" checkable
 
-## Information hierarchy
+- Give the work one bound the agent can test, in the sentence that asks for the work: "every modified model accounted for", not "produce a change list". Demand exhaustiveness only when the work really is exhaustive.
+- When agents stop too early, sharpen the bound first. Split the sequence across a real context boundary (hand-off or subagent) only if the bound is irreducibly fuzzy and rushing is observed.
 
-**Start declarative; earn every imperative step.** Express general craft as flat declarative sections (goal, invariants, scope limits, hard gates, done-criteria) with **no numbered steps or phases**, leaving sequence to the agent. Write ordered steps only for (a) local or custom mechanics (exact commands, flags, file formats, handoffs) or (b) a specific sequence failure present in run evidence you have in hand—never assumptions about what agents "commonly" break.
+## Show it when it is needed
 
-Place material on three tiers:
-1. **In-file core**: declarative invariants, hard gates, done-criteria, and any earned steps.
-2. **In-file reference**: consulted on demand (a flat peer-set is fine).
-3. **Disclosed reference**: separate file behind a context pointer, loaded only when its branch fires.
+Always-loaded text (skill descriptions, `AGENTS.md` lines) spends **context load** every turn. A document nothing points to spends the human's **cognitive load**: they must remember it exists.
 
-Co-locate each concept's definition, rules, and caveats under one heading. Disclose branch-only material when a document sprawls.
+- Keep in the file what every run needs. Move what only some runs need (a **branch**) to a separate file behind a **context pointer**: a line that names the material and says when to read it.
+- The pointer's wording decides whether the agent follows it. Sharpen the wording before inlining the target.
+- In a pointer, front-load the leading word, keep one trigger per distinct branch (collapse synonyms), and cut identity the body already carries.
+- Keep each concept's definition, rules and caveats under one heading.
 
-## Semantic fidelity
+## Choose words that steer
 
-Distinguish a **faithful rewrite** from a **structural revision**:
-- **Faithful rewrite** (editorial cleanup, no behavior change): preserve intended behavior, latitude, priorities, and demand (empty behavioral delta).
-- **Structural revision** (pruning bloat or updating a skill): preserve every local mechanic, exact command, file/skill pointer, frontmatter key, and hard gate—while **dissolving un-earned numbered phases, step-by-step craft recipes, and textbook menus** into flat declarative invariants and done-criteria.
+- Collapse a repeated multi-word idea into one **leading word** the model already knows, and reuse it: _tight_ for "fast, deterministic, low-overhead". Prefer existing words over coined ones.
+- State the behavior you want. Use a prohibition only as a hard guardrail, paired with the positive target.
 
-**Expansion is change.** Remove every invented action, example, priority, quantifier, or completion criterion not supported by the source.
+## Revising a document
 
-## Completion criteria and splitting
+Know which revision you are making:
 
-- Make completion bounds checkable without raising demand (add "every" or checklists only when the source behavior is exhaustive).
-- Prevent premature completion by sharpening the bound first; split a sequence across a real context boundary (hand-off or subagent) only if the bound is irreducibly fuzzy and rushing is observed.
+- **Faithful rewrite** (editorial cleanup): behavior, latitude, priorities and demand stay the same.
+- **Structural revision** (pruning bloat or updating a skill): **prune structure before sentences**. Cut un-earned `Phase 1..N` and numbered step lists down to what the reader can't work out, instead of compressing the old phases in place. Delete generic craft menus (standard ways to test, debug or refactor) outright rather than reformatting them into bullets.
 
-## Leading words and framing
+In both, **expansion is change**: add no action, example, priority, quantifier or completion criterion the source does not support.
 
-- Collapse repeated multi-word concepts into a single pretrained **leading word** (e.g., _tight_, _red_) repeated as a token; prefer pretrained words over coined ones.
-- State the **positive** target behavior. Use prohibitions only as hard guardrails paired with the positive target.
+When revising, scan the source for every hard gate, file or script path, CLI command, skill invocation, tag/token and frontmatter key, and verify that every one survives in the revised document.
 
-## Pruning
+## Before finishing
 
-- **Prune structure before sentences.** When revising a multi-phase or numbered craft document, dissolve un-earned `Phase 1..N` / numbered step lists into flat declarative invariants, hard gates, and done-criteria first—instead of compressing the old phases in place. Delete generic craft option menus (lists of standard ways to test, debug, or refactor) outright rather than reformatting them into bullets. Keep ordered steps only where local mechanics or run evidence in hand earn them. Before finishing a revision, scan the source for every file or script path, CLI command, skill invocation, tag/token, and frontmatter key, and verify every one survives in the revised document.
-- **Single source of truth**: keep each meaning in one place (no duplication).
-- **Environment as source of truth**: leave cheap lookups (`package.json`, config, layout, `--help`) to the environment; document only unwritten conventions, reasons, and gotchas.
-- **Cut no-ops**: delete lines that never bear on the task or restate model defaults (settle disagreements by running the document, not debate).
+Go through the document sentence by sentence and ask what the reader would do if that sentence were missing:
+
+- **The same thing**: delete it. "Be careful with the data" changes nothing.
+- **Something that spoils the result**: keep it, even if the user never mentioned it. Without "back up the table first", a migration can lose data.
+- **Guess at a choice that is the user's**: write what the user said. If they didn't say, write the default you think fits best and ask about it in your reply.
+
+Then delete every sentence about producing the document rather than doing its work.
