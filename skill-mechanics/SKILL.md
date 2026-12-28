@@ -74,7 +74,7 @@ Run `bun ~/.agents/context-router/set-activation.ts <skill> <activation>`. It ma
 
 ### edit-paths
 
-Globs, as a list or a comma-separated string. When the agent edits a matching file, a hook tells it to load the skill, once until compaction. Reading a file doesn't count. This adds to `activation`: a `model` skill still loads by its description, and a `manual` one with `edit-paths` loads only for those files or when asked.
+Globs, as a list or a comma-separated string. When the agent edits a matching file, a hook tells it to load the skill. Reading a file doesn't count. This adds to `activation`: a `model` skill still loads by its description, and a `manual` one with `edit-paths` loads only for those files or when asked.
 
 Use it when the file alone shows the need. The agent hears of the skill as it makes the first edit, so a skill it must read before that also needs a trigger in its description. Only global skills in Claude Code, Codex and Antigravity get this.
 
