@@ -29,8 +29,6 @@ What it lacks is what the user wants: the outcome, how to judge it, what is off 
 
 The answer's layout is the reader's to decide too, once it has something to say. Name what the user wants to know, not the sections, order or tables to put it in. Fix a format only when a program or another skill reads the result.
 
-Write a request as connected prose, with a list only for parallel items. Headings are for documents people look things up in; in a request, each one asks to be filled.
-
 Leave sequence to the reader, with **no numbered steps or phases**. Write ordered steps only for:
 
 - local or custom mechanics: exact commands, flags, file formats, handoffs; or
