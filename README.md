@@ -44,6 +44,7 @@ Browse the collection on [skills.sh](https://skills.sh/tiagojacinto/skills).
 - [compile-instruction](compile-instruction/SKILL.md): turn one written instruction into a command, rule, or check.
 - [writing-for-agents](writing-for-agents/SKILL.md): write skills, `AGENTS.md`, and other documents for agents.
 - [skill-mechanics](skill-mechanics/SKILL.md): front matter and conventions for adding, creating, and editing skills.
+- [cross-thread-change-triage](cross-thread-change-triage/SKILL.md): review many analysis threads and decide what to do with what they found.
 - [retro](retro/SKILL.md): review a finished session for improvements.
 - [goal-loop](goal-loop/SKILL.md): agree on the contract for a long-running agent goal.
 - [goal-supervise](goal-supervise/SKILL.md): supervise a goal running in another session.

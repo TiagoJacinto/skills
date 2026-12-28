@@ -28,6 +28,7 @@
 !/writing-for-agents/
 !/skill-mechanics/
 !/compile-instruction/
+!/cross-thread-change-triage/
 !/automated-checks/
 
 # Local artifacts are never part of a skill package.
