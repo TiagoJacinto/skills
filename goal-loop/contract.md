@@ -28,8 +28,8 @@ Supervisor: <session reference once started; harness, model, and effort; its
   approach and per-concern rows; how it reads and messages the goal session>
 Lead model: <pinned model the coordinating session must run, and its harness's
   model selection command when a change is needed there>
-Sessions: <goal session and supervisor, each fresh, compact, or this; the
-  supervisor may be none; the deciding factors>
+Sessions: <goal session fresh, fork, compact, or this; supervisor fresh,
+  compact, this, or none; the deciding factors>
 Workspaces: <goal worktree path and branch; the supervisor's folder; any
   single-writer or shared output paths and who writes them; any gitignored
   file in the goal worktree another session writes, and who>

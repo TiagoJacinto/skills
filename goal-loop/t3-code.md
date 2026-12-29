@@ -6,6 +6,12 @@ Read this when a session, message, or schedule in the loop runs in T3 Code.
 
 - **Start a session:** use `t3_thread_launch` to create each fresh session,
   with the harness, model, and effort the contract names.
+- **Fork a session:** for the `fork` strategy, call `t3_thread_transfer`
+  (`action: "fork"`), send `/compact` first via `t3_thread_send` when context
+  is heavy, then send `/goal <text>`, and put both threads in one group with
+  `t3_thread_group` (same pattern as `split-threads`). If forking fails with
+  no stable source run, fall back to asking the user to reply `"yes"` or launch
+  a `fresh` thread instead.
 - **Read and message:** a supervisor reads a goal thread with `t3_thread_read`
   and messages it with `t3_thread_send`.
 - **Compact:** a T3 thread resumes the old, uncleared session after its process
