@@ -22,7 +22,7 @@ Ask first: <actions allowed only after approval, whether approval is per use
 Never: <actions prohibited even when they seem needed>
 Hard stop: <conditions that halt dependent work until the user responds>
 Coordination: <approach and reason; per concern, the harness, model or named
-  agent, and effort agreed; parallel or isolated work; and how
+  agent, and effort the user confirmed; parallel or isolated work; and how
   delegated results are verified>
 Supervisor: <session reference once started; harness, model, and effort; its
   approach and per-concern rows; how it reads and messages the goal session>
