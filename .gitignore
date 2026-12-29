@@ -30,6 +30,19 @@
 !/compile-instruction/
 !/cross-thread-change-triage/
 !/automated-checks/
+!/analysis-bugs-to-failing-tests/
+!/analysis-choices/
+!/analysis-coding-session-retro/
+!/analysis-decisions/
+!/analysis-friction-patterns/
+!/analysis-loaded-skill-failures/
+!/analysis-meta/
+!/analysis-out-of-context-prompts/
+!/analysis-recurring-host-failures/
+!/analysis-repeated-prompts/
+!/analysis-unfinished-agent-work/
+!/analysis-weekly-dependency-pruning-analysis/
+!/analysis-weekly-repository-analysis/
 
 # Local artifacts are never part of a skill package.
 **/.DS_Store
