@@ -3,9 +3,8 @@
 1. **Read current state.** Inspect the objective, status, completion evidence,
    approvals, and blocker. Separate verified progress from earlier claims.
 2. **Identify the delta.** Determine whether the request changes the outcome,
-   authority, constraints, or only progress. Settle newly unresolved decisions
-   using the creation branch's [decision areas](SKILL.md#decision-areas), and ask
-   only where [Ask or proceed](SKILL.md#create-a-goal) requires it.
+   authority, constraints, or only progress. Ask about newly unresolved decisions
+   using the creation branch's decision areas in [`SKILL.md`](SKILL.md#decision-areas).
    Preserve valid approvals and completed work; recheck them when a changed
    target or condition affects them. If the boundary changes, show the revised
    span using [`SKILL.md`](SKILL.md#scope-review).
