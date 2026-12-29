@@ -41,16 +41,10 @@ ask which harness will run the loop before finalizing the output.
    execution harness and its supported goal controls. Read the project's
    verification, which its project instructions point to; `<project>` in goal
    paths is the repository name.
-2. **Show the span.** Present the proposed goal using the scope review below
-   before finalizing its authority. Ask about sizing when the boundary is
-   unsettled; preserve a boundary the user has already chosen.
-3. **Resolve material uncertainty.** Ask focused questions directly in the
-   conversation, one decision at a time. Ask only where the answer changes the
-   execution contract; use the decision areas below, not a fixed questionnaire.
-   Name the concrete action or trade-off, its limits, and your recommendation
-   when useful. Wait for the answer before treating that decision as settled.
-   Settle now what the run would otherwise stop to ask.
-4. **Check feasibility.** Identify a plausible path within the agreed authority
+2. **Fill in the agreement.** Settle every decision area below with your own
+   recommendation, reusing what the user already decided. Settle now what the
+   run would otherwise stop to ask.
+3. **Check feasibility.** Identify a plausible path within the agreed authority
    and the fewest human checkpoints it needs. Establish verification readiness
    now: locate and run the outcome check; if it is missing or does not cover the
    outcome, read [`verification.md`](verification.md) and follow it before
@@ -66,17 +60,25 @@ ask which harness will run the loop before finalizing the output.
    approach.
    Give start instructions only after this gate passes. Permission alone cannot
    manufacture evidence.
-5. **Confirm the agreement.** Summarize the outcome, the three authority tiers,
-   the execution harness, the session strategy and the factors that decide
-   it, the coordination approach and per-concern assignments for the lead and
-   any supervisor, the capability each harness choice meets, the `Ask first`
-   entries a supervisor may grant, any model
-   selection command the user must run there first, human checkpoints, the
-   start time, and material limits. Request confirmation only for
-   proposed choices not already approved. This step is done when those
-   decisions are settled and remaining human dependencies are explicit—not
-   when every possible detail is specified.
-6. **Draft and set.** Read [`contract.md`](contract.md) for the contract
+4. **Ask or proceed.** Your defaults stand without a question, except where:
+   - the outcome or span is unclear;
+   - authority is risky: a one-way or outward-facing action, such as a merge,
+     deploy, push to `main`, or destructive action; credentials; a choice of
+     taste the user has not delegated; or what a supervisor may grant among
+     these;
+   - step 3 found an unmet prerequisite.
+
+   Ask everything open in one message, each question with its limits and your
+   recommendation, and wait for the answers. Show the summary once, in that
+   message or, with nothing to ask, when you set or return the goal: the
+   span, the three authority tiers, the execution harness, the session strategy,
+   each coordinator's approach and per-concern harness, model, effort, and
+   supervision, any model selection command the user must run there first,
+   human checkpoints, the start time, and material limits. The user can change
+   any of it. With nothing to ask, continue to step 5 in the same turn. This
+   step is done when every risky or unclear decision is answered and remaining
+   human dependencies are explicit.
+5. **Draft and set.** Read [`contract.md`](contract.md) for the contract
    template, length limit, and runtime controls. When the execution harness is
    Claude Code `/goal`, read [`claude-code-goal.md`](claude-code-goal.md)
    before drafting: it adds a required clause and the start commands. When the
@@ -85,7 +87,7 @@ ask which harness will run the loop before finalizing the output.
    supervisor, not this session, starts the loop. If the user requested only a
    draft, return the goal text without a `/goal` prefix. If they requested
    creation, use an available tool that creates the goal in the execution
-   harness after resolving the agreement. If that harness cannot be controlled
+   harness once step 4 is done. If that harness cannot be controlled
    here, give the user its exact start instructions. Replace an unfinished goal
    only when replacement was requested or approved.
 
@@ -98,7 +100,7 @@ ask which harness will run the loop before finalizing the output.
 
 ### Scope review
 
-Show the **goal span** first: its starting state or assumed prerequisites, the
+Put the **goal span** first in the summary: its starting state or assumed prerequisites, the
 work included within its boundaries, and the observable finish. Name relevant
 exclusions when needed to clarify the boundary. Make the included work concrete
 enough for the user to judge its size without prescribing implementation detail.
@@ -109,7 +111,7 @@ Suggestions remain suggestions; preserve the established scope and label
 uncertainty rather than inventing a larger project or complete roadmap. An
 inferred prerequisite remains unconfirmed; identifying it neither includes it
 in the goal nor authorizes work on it. Resolve material dependencies during
-feasibility review.
+the feasibility check.
 
 Recommend whether to keep, merge, split, or use an ordinary task instead of a
 loop. Keep checkpoints together when they advance one coherent outcome within
@@ -118,14 +120,15 @@ merely at context-window boundaries. An unresolved decision may be a human
 checkpoint within one goal rather than a reason to split it.
 When splitting agreed work, make clear which part this goal completes and what
 remains of the overall request. Ask: “Does this span feel right, or should we
-make it smaller or larger?” when a sizing decision is needed.
+make it smaller or larger?” only when the boundary is unsettled; preserve a
+boundary the user has already chosen.
 
 ### Decision areas
 
 - **Outcome:** What result and evidence establish completion? The goal needs
   a closed loop: a check the agent runs without the user, with a clear pass or
   fail, cheap enough to repeat. Base the evidence on the project's
-  verification and apply the verification-readiness gate in step 4.
+  verification and apply the verification-readiness gate in step 3.
   When completion is a measured number, agree on the baseline, the measurement
   command, and how a result is shown to come from the change rather than noise
   or setup.
@@ -152,8 +155,8 @@ make it smaller or larger?” when a sizing decision is needed.
   approach, such as a single lead, or "idiot-boss" for a cheaper coordinator
   with strong workers, and give its reason. Then show a table with one row per
   concern, grouped by coordinator: the recommended harness, model or named
-  agent, and effort, each passing Capabilities. Ask the user to confirm or
-  change each row; their choices override the recommendation, including what
+  agent, and effort, each passing Capabilities. Apply these rows; the user's
+  choices override them, including what
   runs in parallel and which workers get their own worktree. Also settle how
   delegated results are checked and integrated.
 - **Capabilities:** For each coordinator and concern, match what the work
@@ -164,13 +167,14 @@ make it smaller or larger?” when a sizing decision is needed.
   wrapper can change what a base harness provides. When the authoring harness
   lacks a need that another available harness meets, recommend that harness
   and name the need it meets. A need no available harness meets is a
-  capability dependency for step 4.
+  capability dependency for step 3.
 - **Session strategy:** Recommend whether each role runs in a fresh session,
   in this session compacted, or in this session as it is, and whether the loop
   has a supervisor at all. Read [`session-strategy.md`](session-strategy.md)
   to recommend one; an agent that must loop, such as a model with a
   compaction limit, follows its Agents that must loop section. Name the factors that decide it, such as complexity,
-  security, or state only this session holds. The user chooses. With a
+  security, or state only this session holds. Apply it; the user's choice
+  overrides. With a
   supervisor, also settle its harness, lead model, and effort, its
   coordination, the `Ask first` entries it may grant, and how it reads and
   messages the goal session.
@@ -196,8 +200,8 @@ make it smaller or larger?” when a sizing decision is needed.
 - **Discretion:** Which alternative approaches and trade-offs may the agent
   choose if its first approach fails? Which choices should return to the user?
 - **Limits:** Which cost, time, scope, and risk limits matter to this task?
-- **Start time:** Ask whether to start now, at off hours, or once at a set
-  time (default: now). For off hours or a scheduled start, read
+- **Start time:** Now, unless the user names off hours or a set time, or the
+  task waits on something such as a quota reset. For off hours or a scheduled start, read
   [`scheduling.md`](scheduling.md).
 
 Preserve higher-priority safety requirements regardless of the execution

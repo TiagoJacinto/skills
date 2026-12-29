@@ -72,8 +72,8 @@ Weigh each factor for each role.
 | this | fresh | This session holds state the goal session needs and fits the lead row, and the run is short. |
 | this | none | The user stays present, the run is short, and this session holds the state it needs. |
 
-Recommend one strategy, name the factors that decide it, and let the user
-choose. When the factors conflict, a security factor outweighs cost and
+Apply one strategy and name the factors that decide it in the summary; the
+user's choice overrides. When the factors conflict, a security factor outweighs cost and
 convenience.
 
 ## Starting each strategy
